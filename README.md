@@ -4,7 +4,7 @@ A fast, unit-neutral **1D Vertical Electrical Sounding (VES)** Occam inversion a
 
 - **Interactive Web App & Live Endpoint:** [https://indieml.app/ves](https://indieml.app/ves)
 - **OpenAPI / Swagger Docs:** [https://indieml.app/ves/api/docs](https://indieml.app/ves/api/docs)
-- **Remote MCP Endpoint:** `[https://indieml.app/ves/api/mcp](https://indieml.app/ves/api/mcp)`
+- **Remote MCP Endpoint:** [https://indieml.app/ves/api/mcp](https://indieml.app/ves/api/mcp)
 
 ---
 

@@ -1,0 +1,14 @@
+name: indieml-ves
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pygimli>=1.5.0
+  - numpy>=1.26.0
+  - fastapi>=0.115.0
+  - uvicorn>=0.30.0
+  - pydantic>=2.9.0
+  - pip
+  - pip:
+      - mcp>=1.2.0

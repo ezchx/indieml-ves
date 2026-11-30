@@ -21,13 +21,13 @@ A fast, unit-neutral **1D Vertical Electrical Sounding (VES)** Occam inversion a
 ## AI Agent Integration (MCP)
 
 ### Web Apps (No JSON Required)
-For **ChatGPT**, **Claude**, or **Gemini**, go to **Plugins / Connectors** and paste the remote Streamable HTTP URL:
+For **ChatGPT**, **Claude**, & **Gemini** web apps, go to **Plugins / Connectors** and paste the remote Streamable HTTP URL:
 
 ```text
 https://indieml.app/ves/api/mcp
 ```
 
-### Cursor, Claude Desktop & Windsurf (`"url"`)
+### Cursor, Claude Desktop & Windsurf CLI
 ```json
 {
   "mcpServers": {
@@ -38,7 +38,7 @@ https://indieml.app/ves/api/mcp
 }
 ```
 
-### Gemini CLI (`"httpUrl"` in `~/.gemini/settings.json`)
+### Gemini CLI
 ```json
 {
   "mcpServers": {
@@ -53,33 +53,94 @@ https://indieml.app/ves/api/mcp
 
 ## REST API Quickstart
 
-### 1. 1D Occam Inversion (`POST /ves/api/invert`)
+### 1. VES Inversion - cURL
 ```bash
-curl -X POST "https://indieml.app/ves/api/invert" \
+curl -X POST https://indieml.app/ves/api/invert \
   -H "Content-Type: application/json" \
   -d '{
     "array_type": "schlumberger",
     "ab2": [1.5, 2.5, 4.0, 6.0, 10.0, 15.0, 25.0, 40.0, 60.0, 100.0],
     "mn2": [0.5, 0.5, 0.5, 1.0, 1.0, 2.0, 2.0, 5.0, 5.0, 10.0],
     "rhoa": [45.2, 42.8, 38.1, 31.5, 24.0, 19.8, 18.2, 22.5, 29.4, 38.0],
-    "auto_lam": true,
-    "include_envelope": true
+    "v_mV": [320.5, 185.0, 94.2, 112.0, 58.4, 76.1, 34.8, 49.2, 21.5, 14.2],
+    "i_mA": [500.0, 500.0, 500.0, 450.0, 450.0, 400.0, 400.0, 350.0, 350.0, 300.0],
+    "sd_pct": [0.5, 0.5, 0.8, 1.0, 1.2, 1.5, 1.8, 2.1, 2.5, 3.2],
+    "lam": 20.0,
+    "auto_lam": false,
+    "include_envelope": true,
+    "max_iter": 20
   }'
 ```
 
-### 2. Synthetic Forward Modeling (`POST /ves/api/forward`)
+### 2. VES Inversion - Python
+```python
+import requests
+
+url = "https://indieml.app/ves/api/invert"
+headers = {
+    "Content-Type": "application/json"
+}
+payload = {
+    "array_type": "schlumberger",
+    "ab2": [1.5, 2.5, 4.0, 6.0, 10.0, 15.0, 25.0, 40.0, 60.0, 100.0],
+    "mn2": [0.5, 0.5, 0.5, 1.0, 1.0, 2.0, 2.0, 5.0, 5.0, 10.0],
+    "rhoa": [45.2, 42.8, 38.1, 31.5, 24.0, 19.8, 18.2, 22.5, 29.4, 38.0],
+    "v_mV": [320.5, 185.0, 94.2, 112.0, 58.4, 76.1, 34.8, 49.2, 21.5, 14.2],
+    "i_mA": [500.0, 500.0, 500.0, 450.0, 450.0, 400.0, 400.0, 350.0, 350.0, 300.0],
+    "sd_pct": [0.5, 0.5, 0.8, 1.0, 1.2, 1.5, 1.8, 2.1, 2.5, 3.2],
+    "lam": 20.0,
+    "auto_lam": False,
+    "include_envelope": True,
+    "max_iter": 20
+}
+response = requests.post(url, json=payload, headers=headers)
+
+if response.status_code != 200:
+    error_data = response.json()
+    print(f"HTTP {response.status_code}: {error_data.get('detail')}")
+else:
+    print(response.json())
+```
+
+### 3. Forward Modeling - cURL
 ```bash
-curl -X POST "https://indieml.app/ves/api/forward" \
+curl -X POST https://indieml.app/ves/api/forward \
   -H "Content-Type: application/json" \
   -d '{
     "array_type": "schlumberger",
     "ab2": [1.5, 2.5, 4.0, 6.0, 10.0, 15.0, 25.0, 40.0, 60.0, 100.0],
     "mn2": [0.5, 0.5, 0.5, 1.0, 1.0, 2.0, 2.0, 5.0, 5.0, 10.0],
-    "thicknesses": [4.0, 14.0],
-    "resistivities": [80.0, 15.0, 250.0],
+    "thicknesses": [5.0, 20.0],
+    "resistivities": [50.0, 10.0, 100.0],
     "noise_pct": 3.0,
     "seed": 42
   }'
+```
+
+### 4. Forward Modeling - Python
+```python
+import requests
+
+url = "https://indieml.app/ves/api/forward"
+headers = {
+    "Content-Type": "application/json"
+}
+payload = {
+    "array_type": "schlumberger",
+    "ab2": [1.5, 2.5, 4.0, 6.0, 10.0, 15.0, 25.0, 40.0, 60.0, 100.0],
+    "mn2": [0.5, 0.5, 0.5, 1.0, 1.0, 2.0, 2.0, 5.0, 5.0, 10.0],
+    "thicknesses": [5.0, 20.0],
+    "resistivities": [50.0, 10.0, 100.0],
+    "noise_pct": 3.0,
+    "seed": 42
+}
+response = requests.post(url, json=payload, headers=headers)
+
+if response.status_code != 200:
+    error_data = response.json()
+    print(f"HTTP {response.status_code}: {error_data.get('detail')}")
+else:
+    print(response.json())
 ```
 
 ---

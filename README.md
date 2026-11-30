@@ -1,5 +1,4 @@
-# IndieML VES
-1D Vertical Electrical Sounding Inversion & MCP Server
+# IndieML VES - 1D Vertical Electrical Sounding Inversion Engine
 
 A fast, unit-neutral **1D Vertical Electrical Sounding (VES)** Occam inversion and synthetic forward-modeling engine built with `pyGIMLi` and `FastAPI`, exposed via both a public **REST API** and a remote **Streamable HTTP MCP (Model Context Protocol)** server.
 

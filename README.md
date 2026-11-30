@@ -1,0 +1,97 @@
+# IndieML VES — 1D Vertical Electrical Sounding Inversion & MCP Server
+
+A fast, unit-neutral **1D Vertical Electrical Sounding (VES)** Occam inversion and synthetic forward-modeling engine built with `pyGIMLi` and `FastAPI`, exposed via both a public **REST API** and a remote **Streamable HTTP MCP (Model Context Protocol)** server.
+
+- **Interactive Web App & Live Endpoint:** [https://indieml.app/ves](https://indieml.app/ves)
+- **OpenAPI / Swagger Docs:** [https://indieml.app/ves/api/docs](https://indieml.app/ves/api/docs)
+- **Remote MCP Endpoint:** `[https://indieml.app/ves/api/mcp](https://indieml.app/ves/api/mcp)`
+
+---
+
+## Key Features
+
+- **Smooth 1D Occam Inversion (`/invert`):** Log-transformed `pyGIMLi` `VESRhoModelling` with second-order smoothness regularization (`cType=2`), optional Morozov discrepancy auto-lambda sweep (`auto_lam=True`), and regularization sensitivity envelopes (`0.3x`–`3.0x` $\lambda$).
+- **Synthetic Forward Modeling (`/forward`):** Generates noise-free (`rhoa_true`) and reproducible Gaussian-noisy (`rhoa_noisy`) apparent resistivity curves for pre-survey spread design and closed-loop benchmarking.
+- **Array & Unit Agnostic:** Supports both **Schlumberger** (`spacing` / `ab2` + `mn2`) and **Wenner** (`spacing` / `a`, automatically scaled to $AB/2 = 1.5a$, $MN/2 = 0.5a$) in any consistent unit system (`m` & `Ohm-m`, or `ft` & `Ohm-ft`).
+- **Non-Destructive Quality Control:** Preserves user input order and flags non-monotonic spacings, low current ($< 300\text{ mA}$), low potential ($< 10\text{ mV}$), high stacking standard deviation ($> 5\%$), and post-inversion residual outliers ($> 3\sigma$) in `qc_flags`.
+- **LLM-Ready Interpretation Guardrails:** The MCP tool embeds explicit Depth of Investigation (`DOI = 0.4 * max(AB/2)`) boundaries, non-uniqueness caveats, and conditional geological interpretation rules.
+
+---
+
+## AI Agent Integration (MCP)
+
+### Web Apps (No JSON Required)
+In **ChatGPT**, **Claude (Web/Mobile)**, or the **Gemini Web App**, go to **Settings → Connectors / Connected Apps** and paste the remote Streamable HTTP URL:
+
+```text
+https://indieml.app/ves/api/mcp
+```
+
+### Cursor, Claude Desktop & Windsurf (`"url"`)
+```json
+{
+  "mcpServers": {
+    "indieml-ves": {
+      "url": "https://indieml.app/ves/api/mcp"
+    }
+  }
+}
+```
+
+### Gemini CLI (`"httpUrl"` in `~/.gemini/settings.json`)
+```json
+{
+  "mcpServers": {
+    "indieml-ves": {
+      "httpUrl": "https://indieml.app/ves/api/mcp"
+    }
+  }
+}
+```
+
+---
+
+## REST API Quickstart
+
+### 1. 1D Occam Inversion (`POST /ves/api/invert`)
+```bash
+curl -X POST "https://indieml.app/ves/api/invert" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "array_type": "schlumberger",
+    "ab2": [1.5, 2.5, 4.0, 6.0, 10.0, 15.0, 25.0, 40.0, 60.0, 100.0],
+    "mn2": [0.5, 0.5, 0.5, 1.0, 1.0, 2.0, 2.0, 5.0, 5.0, 10.0],
+    "rhoa": [45.2, 42.8, 38.1, 31.5, 24.0, 19.8, 18.2, 22.5, 29.4, 38.0],
+    "auto_lam": true,
+    "include_envelope": true
+  }'
+```
+
+### 2. Synthetic Forward Modeling (`POST /ves/api/forward`)
+```bash
+curl -X POST "https://indieml.app/ves/api/forward" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "array_type": "schlumberger",
+    "ab2": [1.5, 2.5, 4.0, 6.0, 10.0, 15.0, 25.0, 40.0, 60.0, 100.0],
+    "mn2": [0.5, 0.5, 0.5, 1.0, 1.0, 2.0, 2.0, 5.0, 5.0, 10.0],
+    "thicknesses": [4.0, 14.0],
+    "resistivities": [80.0, 15.0, 250.0],
+    "noise_pct": 3.0,
+    "seed": 42
+  }'
+```
+
+---
+
+## Self-Hosting Locally
+
+```bash
+conda env create -f environment.yml
+conda activate indieml-ves
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+## License
+
+MIT

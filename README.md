@@ -114,8 +114,8 @@ else:
 
 ## AI Agent Integration (MCP)
 
-### Web Apps (No JSON Required)
-For **ChatGPT**, **Claude**, & **Gemini** web apps, go to **Plugins / Connectors** and paste the remote Streamable HTTP URL:
+### Web Apps
+For **ChatGPT**, **Claude**, & **Gemini**, go to **Plugins / Connectors** and paste the remote Streamable HTTP URL:
 
 ```text
 https://indieml.app/ves/api/mcp

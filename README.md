@@ -21,7 +21,7 @@ A fast, unit-neutral **1D Vertical Electrical Sounding (VES)** Occam inversion a
 ## AI Agent Integration (MCP)
 
 ### Web Apps (No JSON Required)
-In **ChatGPT**, **Claude (Web/Mobile)**, or the **Gemini Web App**, go to **Settings → Connectors / Connected Apps** and paste the remote Streamable HTTP URL:
+For **ChatGPT**, **Claude**, or **Gemini**, go to **Plugins / Connectors** and paste the remote Streamable HTTP URL:
 
 ```text
 https://indieml.app/ves/api/mcp

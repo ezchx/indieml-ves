@@ -18,39 +18,6 @@ A fast, unit-neutral **1D Vertical Electrical Sounding (VES)** Occam inversion a
 
 ---
 
-## AI Agent Integration (MCP)
-
-### Web Apps (No JSON Required)
-For **ChatGPT**, **Claude**, & **Gemini** web apps, go to **Plugins / Connectors** and paste the remote Streamable HTTP URL:
-
-```text
-https://indieml.app/ves/api/mcp
-```
-
-### Cursor, Claude Desktop & Windsurf CLI
-```json
-{
-  "mcpServers": {
-    "indieml-ves": {
-      "url": "https://indieml.app/ves/api/mcp"
-    }
-  }
-}
-```
-
-### Gemini CLI
-```json
-{
-  "mcpServers": {
-    "indieml-ves": {
-      "httpUrl": "https://indieml.app/ves/api/mcp"
-    }
-  }
-}
-```
-
----
-
 ## REST API Quickstart
 
 ### 1. VES Inversion - cURL
@@ -142,6 +109,40 @@ if response.status_code != 200:
 else:
     print(response.json())
 ```
+
+---
+
+## AI Agent Integration (MCP)
+
+### Web Apps (No JSON Required)
+For **ChatGPT**, **Claude**, & **Gemini** web apps, go to **Plugins / Connectors** and paste the remote Streamable HTTP URL:
+
+```text
+https://indieml.app/ves/api/mcp
+```
+
+### Cursor, Claude Desktop & Windsurf CLI
+```json
+{
+  "mcpServers": {
+    "indieml-ves": {
+      "url": "https://indieml.app/ves/api/mcp"
+    }
+  }
+}
+```
+
+### Gemini CLI
+```json
+{
+  "mcpServers": {
+    "indieml-ves": {
+      "httpUrl": "https://indieml.app/ves/api/mcp"
+    }
+  }
+}
+```
+
 
 ---
 

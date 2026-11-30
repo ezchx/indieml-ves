@@ -1,4 +1,4 @@
-# IndieML VES - 1D Vertical Electrical Sounding Inversion Engine
+# IndieML VES - 1D Vertical Electrical Sounding Inversion
 
 ![IndieML VES Inversion Profile](screenshot.png)
 

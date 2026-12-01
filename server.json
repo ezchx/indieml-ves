@@ -1,12 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "app.indieml/ves",
+  "name": "io.github.ezchx/indieml-ves"
+  "title": "IndieML VES",
   "description": "1D Vertical Electrical Sounding (VES) Occam inversion and forward modeling powered by pyGIMLi.",
+  "version": "1.0.0",
   "repository": {
     "url": "https://github.com/ezchx/indieml-ves",
     "source": "github"
   },
-  "version": "1.0.0",
+  
   "remotes": [
     {
       "type": "streamable-http",

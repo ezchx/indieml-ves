@@ -22,7 +22,7 @@ A free online **1D Vertical Electrical Sounding (VES)** Occam inversion and synt
 
 ## REST API Quickstart
 
-### 1. VES Inversion - cURL
+### VES Inversion - cURL
 ```bash
 curl -X POST https://indieml.app/ves/api/invert \
   -H "Content-Type: application/json" \
@@ -41,7 +41,7 @@ curl -X POST https://indieml.app/ves/api/invert \
   }'
 ```
 
-### 2. VES Inversion - Python
+### VES Inversion - Python
 ```python
 import requests
 
@@ -71,7 +71,7 @@ else:
     print(response.json())
 ```
 
-### 3. Forward Modeling - cURL
+### Forward Modeling - cURL
 ```bash
 curl -X POST https://indieml.app/ves/api/forward \
   -H "Content-Type: application/json" \
@@ -86,7 +86,7 @@ curl -X POST https://indieml.app/ves/api/forward \
   }'
 ```
 
-### 4. Forward Modeling - Python
+### Forward Modeling - Python
 ```python
 import requests
 

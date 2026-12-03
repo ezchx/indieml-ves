@@ -5,7 +5,7 @@
 A free online **1D Vertical Electrical Sounding (VES)** Occam inversion and synthetic forward-modeling engine built with `pyGIMLi` and `FastAPI`, exposed via both a public **REST API** and a remote **Streamable HTTP MCP (Model Context Protocol)** server.
 
 - **Interactive Web App & Live Endpoint:** [https://indieml.app/ves](https://indieml.app/ves)
-- **5-Stage Field Survey to Site Assessment:** [https://indieml.app/ves/walkthrough.html](https://indieml.app/ves/walkthrough.html)
+- **5-Stage VES Field Survey to Site Assessment:** [https://indieml.app/ves/walkthrough.html](https://indieml.app/ves/walkthrough.html)
 - **OpenAPI / Swagger Docs:** [https://indieml.app/ves/api/docs](https://indieml.app/ves/api/docs)
 - **Remote MCP Endpoint:** [https://indieml.app/ves/api/mcp](https://indieml.app/ves/api/mcp)
 

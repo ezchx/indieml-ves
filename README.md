@@ -1,4 +1,4 @@
-#<p align="center">IndieML | VES API</p>
+# <p align="center">IndieML | VES API</p>
 # 1D VES Forward Modeling and Inversion Engine
 
 ![IndieML VES Inversion Profile](screenshot.png)

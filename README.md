@@ -1,4 +1,4 @@
-# IndieML | VES API - 1D Vertical Electrical Sounding Inversion Engine
+# IndieML | VES API - 1D VES Forward Modeling and Inversion Engine
 
 ![IndieML VES Inversion Profile](screenshot.png)
 

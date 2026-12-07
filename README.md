@@ -3,7 +3,7 @@
 
 ![IndieML VES Inversion Profile](screenshot.png)
 
-An open-source, online **pyGIMLi 1D inversion API** and **MCP server** for Vertical Electrical Sounding (VES) analysis. Built on `pyGIMLi` and `FastAPI`, it lets you connect an AI agent via Streamable HTTP MCP, or use the browser workbench and REST API to run **Occam inversions**, simulate **forward models**, and flag noisy field readings.
+An open-source, online **1D inversion API** and **MCP server** for Vertical Electrical Sounding (VES) analysis. Built on `pyGIMLi` and `FastAPI`, it provides free, unauthenticated access via Streamable HTTP MCP, or use the browser workbench and REST API to run **Occam inversions**, simulate **forward models**, and flag noisy field readings.
 
 - **Interactive Web App & Live Endpoint:** [https://indieml.app/ves](https://indieml.app/ves)
 - **5-Stage VES Field Survey to Site Assessment:** [https://indieml.app/ves/walkthrough.html](https://indieml.app/ves/walkthrough.html)

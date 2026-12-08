@@ -1,4 +1,3 @@
-# /home/ezchx/python_apps/ves/engine.py
 # 1D VES Occam Inversion Engine and Synthetic Forward Modeling
 
 import numpy as np
